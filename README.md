@@ -22,6 +22,10 @@ Four stages, run in order:
 
 - **[verify-ui](verify-ui/SKILL.md)** — Agent-side visual QA. Drives Playwright against the local dev server, logs in as each test role, screenshots key routes, captures console errors, then READS the screenshots and judges them. `/verify-ui`. Localhost/dev only.
 
+### Site maintenance
+
+- **[craft-update](craft-update/SKILL.md)** — `/craft-update`, user-invoked. Loops through a private list of maintained Craft 4/5 sites: writes or refreshes each repo's `DEPLOYMENT.md`, applies the security update in a throwaway local copy, opens the PR, deploys staging, then asks before each production deploy. One worker per site when the agent can delegate, otherwise one site at a time. Nothing site-specific lives in the skill.
+
 ### Web data
 
 - **[web-scraping](web-scraping/SKILL.md)** — Scrape, search, and extract structured data using Exa (semantic search) and Firecrawl (JS-rendered page scraping). Routes between tools by job.
